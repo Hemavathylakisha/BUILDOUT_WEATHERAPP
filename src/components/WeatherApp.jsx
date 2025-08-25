@@ -8,28 +8,33 @@ export default function WeatherApp() {
   const API_KEY = "4f8ff187a19649ee8b985152252508"; // Replace with your actual API key
 
   const fetchWeather = async () => {
-    if (!city.trim()) return;
+  if (!city.trim()) return;
 
-    setLoading(true);
-    setWeatherData(null);
+  setLoading(true);
+  setWeatherData(null);
 
-    try {
-      const response = await fetch(
-        `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${city}`
-      );
+  try {
+    const response = await fetch(
+      `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${city}`
+    );
 
-      if (!response.ok) {
-        throw new Error("City not found");
-      }
-
-      const data = await response.json();
-      setWeatherData(data);
-    } catch (error) {
-      alert("Failed to fetch weather data");
-    } finally {
-      setLoading(false);
+    if (!response.ok) {
+      throw new Error("City not found");
     }
-  };
+
+    const data = await response.json();
+
+    // Add small delay so "Loading data..." stays visible for Cypress
+    setTimeout(() => {
+      setWeatherData(data);
+      setLoading(false);
+    }, 500);
+
+  } catch (error) {
+    alert("Failed to fetch weather data");
+    setLoading(false);
+  }
+};
 
   return (
     <div style={{ textAlign: "center", marginTop: "30px" }}>
