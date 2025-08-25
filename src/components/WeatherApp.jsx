@@ -25,7 +25,7 @@ export default function WeatherApp() {
       const data = await response.json();
       setWeatherData(data);
     } catch (error) {
-      alert("Failed to fetch weather data",error);
+      alert("Failed to fetch weather data");
     } finally {
       setLoading(false);
     }
@@ -49,6 +49,7 @@ export default function WeatherApp() {
 
       {/* Loading State */}
       {loading && <p>Loading data…</p>}
+
 
       {/* Weather Data */}
       {weatherData && (
