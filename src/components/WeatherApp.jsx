@@ -53,8 +53,13 @@ export default function WeatherApp() {
       </button>
 
       {/* Loading State */}
-      {loading && <p>Loading data…</p>}
+      {loading && <p>Loading data...</p>}
 
+
+      {/* Default State */}
+      {!weatherData && !loading && (
+        <p>Search for a city to get weather info</p>
+      )}
 
       {/* Weather Data */}
       {weatherData && (
